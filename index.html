@@ -1,0 +1,2439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0f">
+<title>職場サバイバルスコア 完全診断 | WORKPLACE SURVIVAL SCORE ANALYZER</title>
+<meta name="description" content="あなたは職場で、損している側ですか？踏み台・孤立・消耗・評価・メンタルの5軸で職場リスクを数値化＋年間損失金額＋30日防衛プラン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --bg: #0a0a0f;
+  --card: #0d1421;
+  --border: #1e2d40;
+  --border-strong: #2d4055;
+  --text: #f0f4f8;
+  --muted: #94a5b8;
+  --dim: #4a5568;
+  --navy: #1e3a5f;
+  --navy-light: #2d4f80;
+  --deepblue: #1e40af;
+  --gold: #d4a853;
+  --gold-dark: #b8924a;
+  --amber: #f59e0b;
+  --orange: #f97316;
+  --red: #ef4444;
+  --red-dark: #dc2626;
+  --green: #22c55e;
+  --green-dark: #16a34a;
+  --glow-gold: rgba(212,168,83,0.5);
+  --glow-navy: rgba(30,58,95,0.5);
+  --glow-amber: rgba(245,158,11,0.4);
+  --glow-orange: rgba(249,115,22,0.4);
+  --glow-red: rgba(239,68,68,0.5);
+  --glow-green: rgba(34,197,94,0.4);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 0 40px;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  padding: 40px 24px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(212,168,83,0.10) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero > * { position: relative; z-index: 1; }
+
+.label-en {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 14px;
+  text-shadow: 0 0 12px var(--glow-gold);
+}
+
+.price-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--bg);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  letter-spacing: 0.1em;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 12px var(--glow-gold);
+}
+
+.hero-visual {
+  width: 220px;
+  height: 180px;
+  margin: 0 auto 20px;
+}
+
+.hero-visual svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 20px rgba(212,168,83,0.25));
+}
+
+.hero h1 {
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--amber) 50%, var(--navy-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px var(--glow-gold);
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.hero .sub {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+.impact-box {
+  background: rgba(30,58,95,0.15);
+  border: 1px solid rgba(212,168,83,0.2);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0 8px;
+  text-align: left;
+}
+
+.impact-row {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  padding: 6px 0;
+}
+
+.impact-row strong {
+  color: var(--gold);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.impact-row + .impact-row {
+  border-top: 1px solid rgba(212,168,83,0.15);
+  margin-top: 4px;
+  padding-top: 8px;
+}
+
+.impact-source {
+  font-size: 9px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+.progress-wrap {
+  padding: 0 24px;
+  margin: 24px 0 16px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.progress-label {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+.progress-step {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.progress {
+  display: flex;
+  gap: 6px;
+}
+
+.prog-seg {
+  flex: 1;
+  height: 5px;
+  background: var(--border);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.prog-seg.active {
+  background: linear-gradient(90deg, var(--navy), var(--gold));
+  box-shadow: 0 0 12px var(--glow-gold);
+}
+
+.prog-seg.active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ============================================
+   STEP / FORM
+   ============================================ */
+.step {
+  padding: 0 24px;
+}
+
+.step-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+
+.step-desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.field { margin-bottom: 24px; }
+
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.field-label .val {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 14px;
+  text-shadow: 0 0 8px var(--glow-gold);
+}
+
+.q-num {
+  display: inline-block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-right: 6px;
+}
+
+.opt-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.opt-list.cols2 { grid-template-columns: 1fr 1fr; }
+
+.opt-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Noto Sans JP', sans-serif;
+  text-align: center;
+  width: 100%;
+  line-height: 1.4;
+}
+
+.opt-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.opt-btn.active {
+  background: rgba(212,168,83,0.12);
+  border-color: var(--gold);
+  color: var(--text);
+  box-shadow: 0 0 16px rgba(212,168,83,0.25);
+  font-weight: 700;
+}
+
+.opt-btn:active { transform: scale(0.98); }
+
+.slider-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  outline: none;
+  margin: 8px 0 4px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  background: var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--glow-gold);
+  border: 2px solid var(--bg);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  background: var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--glow-gold);
+  border: 2px solid var(--bg);
+}
+
+.slider-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--dim);
+  margin-top: 4px;
+}
+
+.preset-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.preset-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  font-family: 'Orbitron', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+
+.preset-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.preset-btn.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,168,83,0.08);
+}
+
+/* ============================================
+   AXIS GROUP
+   ============================================ */
+.axis-group {
+  margin-bottom: 28px;
+  padding: 14px;
+  background: rgba(30,58,95,0.08);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.axis-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.axis-icon {
+  font-size: 22px;
+}
+
+.axis-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+}
+
+.axis-label-en {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+}
+
+.axis-question {
+  margin-bottom: 18px;
+}
+
+.axis-question:last-child { margin-bottom: 0; }
+
+.q-text {
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.btn {
+  padding: 16px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  font-family: 'Noto Sans JP', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.btn-back {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.btn-back:hover { border-color: var(--border-strong); color: var(--text); }
+
+.btn-next, .btn-calc {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--gold) 100%);
+  color: white;
+  box-shadow: 0 4px 16px rgba(212,168,83,0.4);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.btn-next:hover, .btn-calc:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212,168,83,0.5);
+}
+
+.btn-full { grid-column: 1 / -1; }
+
+/* ============================================
+   RESULT
+   ============================================ */
+#result { padding: 0 16px; }
+
+.result-section {
+  margin-bottom: 28px;
+}
+
+.section-label {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* Main score card - semi-circle meter */
+.score-card {
+  background: linear-gradient(180deg, rgba(212,168,83,0.06) 0%, rgba(13,20,33,0.95) 100%);
+  border: 1px solid rgba(212,168,83,0.3);
+  border-radius: 20px;
+  padding: 24px 20px;
+  text-align: center;
+  animation: shockFlash 1.6s ease-out;
+}
+
+@keyframes shockFlash {
+  0% { background-color: rgba(212,168,83,0); }
+  15% { background-color: rgba(212,168,83,0.15); }
+  100% { background-color: rgba(212,168,83,0); }
+}
+
+.score-title {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+}
+
+.meter-wrap {
+  position: relative;
+  width: 240px;
+  height: 150px;
+  margin: 0 auto 8px;
+}
+
+.meter-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.meter-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.meter-fg {
+  fill: none;
+  stroke-width: 16;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.34,1.56,0.64,1), stroke 0.3s;
+}
+
+.meter-center {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.meter-percent {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.meter-label {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 0.1em;
+}
+
+.score-desc {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 12px 0 8px;
+}
+
+.score-loss {
+  font-size: 13px;
+  color: var(--gold);
+  font-weight: 700;
+  margin-top: 8px;
+  padding: 10px;
+  background: rgba(212,168,83,0.08);
+  border-radius: 8px;
+  border: 1px solid rgba(212,168,83,0.2);
+}
+
+.score-loss .amount {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  margin-left: 4px;
+  text-shadow: 0 0 12px var(--glow-gold);
+}
+
+/* Radar chart */
+.radar-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+}
+
+.radar-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.radar-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.radar-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 10px;
+}
+
+.radar-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.legend-dot.user { background: var(--gold); }
+.legend-dot.safe { background: transparent; border: 1.5px dashed var(--green); }
+
+/* Score bars */
+.bars-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.bars-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-align: center;
+  color: var(--text);
+}
+
+.bar-item { margin-bottom: 14px; }
+.bar-item:last-child { margin-bottom: 0; }
+
+.bar-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.bar-name { color: var(--text); font-weight: 500; }
+
+.bar-name .badge {
+  display: inline-block;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 6px;
+  font-weight: 700;
+}
+
+.badge.bad { background: rgba(239,68,68,0.2); color: var(--red); border: 1px solid var(--red); }
+.badge.warn { background: rgba(245,158,11,0.2); color: var(--amber); border: 1px solid var(--amber); }
+.badge.good { background: rgba(34,197,94,0.2); color: var(--green); border: 1px solid var(--green); }
+
+.bar-amount {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.bar-track {
+  height: 10px;
+  background: var(--bg);
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: barGrow 0.8s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+.bar-fill.green { background: linear-gradient(90deg, var(--green), var(--green-dark)); box-shadow: 0 0 10px var(--glow-green); animation-delay: 0.1s; }
+.bar-fill.amber { background: linear-gradient(90deg, var(--amber), #d97706); box-shadow: 0 0 10px var(--glow-amber); animation-delay: 0.25s; }
+.bar-fill.orange { background: linear-gradient(90deg, var(--orange), #ea580c); box-shadow: 0 0 10px var(--glow-orange); animation-delay: 0.4s; }
+.bar-fill.red { background: linear-gradient(90deg, var(--red), var(--red-dark)); box-shadow: 0 0 10px var(--glow-red); animation-delay: 0.55s; }
+
+@keyframes barGrow { to { transform: scaleX(1); } }
+
+.bar-diff {
+  font-size: 10px;
+  margin-top: 4px;
+  font-family: 'Orbitron', sans-serif;
+}
+.bar-diff.minus { color: var(--green); }
+.bar-diff.plus { color: var(--red); }
+
+/* Loss breakdown */
+.loss-card {
+  background: linear-gradient(180deg, rgba(212,168,83,0.06) 0%, var(--card) 100%);
+  border: 1px solid rgba(212,168,83,0.3);
+  border-radius: 16px;
+  padding: 22px 18px;
+}
+
+.loss-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.loss-en {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  margin-bottom: 4px;
+}
+
+.loss-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.loss-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 12px;
+}
+
+.loss-row:last-of-type { border-bottom: none; }
+.loss-row .label { color: var(--muted); }
+.loss-row .value {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.loss-row .value.red { color: var(--red); text-shadow: 0 0 8px var(--glow-red); }
+.loss-row .value.orange { color: var(--orange); text-shadow: 0 0 8px var(--glow-orange); }
+.loss-row .value.amber { color: var(--amber); text-shadow: 0 0 8px var(--glow-amber); }
+
+.loss-total {
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 2px solid rgba(212,168,83,0.3);
+  text-align: center;
+}
+
+.loss-total-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  letter-spacing: 0.1em;
+}
+
+.loss-total-value {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 32px;
+  color: var(--gold);
+  text-shadow: 0 0 24px var(--glow-gold);
+  letter-spacing: -0.02em;
+}
+
+.loss-decade {
+  font-size: 12px;
+  color: var(--red);
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+/* Dark Triad */
+.triad-card {
+  background: linear-gradient(135deg, rgba(30,58,95,0.15) 0%, var(--card) 100%);
+  border: 1px solid var(--navy-light);
+  border-radius: 16px;
+  padding: 20px 18px;
+  position: relative;
+}
+
+.triad-card.high-risk {
+  border-color: var(--red);
+  box-shadow: 0 0 24px rgba(239,68,68,0.2);
+}
+
+.triad-card.low-risk {
+  border-color: var(--green);
+  box-shadow: 0 0 24px rgba(34,197,94,0.15);
+}
+
+.triad-en {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.triad-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.triad-icon {
+  font-size: 36px;
+  margin-bottom: 6px;
+}
+
+.triad-title {
+  font-size: 15px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.triad-title.warn { color: var(--red); text-shadow: 0 0 12px var(--glow-red); }
+.triad-title.safe { color: var(--green); text-shadow: 0 0 12px var(--glow-green); }
+
+.triad-desc {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.7;
+  padding: 12px;
+  background: rgba(13,20,33,0.6);
+  border-radius: 10px;
+}
+
+.triad-types {
+  margin-top: 12px;
+}
+
+.triad-type {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 6px 0;
+  border-top: 1px dashed var(--border);
+}
+
+.triad-type:first-child { border-top: none; }
+
+.triad-type strong { color: var(--gold); }
+
+.triad-source {
+  font-size: 9px;
+  color: var(--dim);
+  margin-top: 10px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* Type card */
+.type-card {
+  background: linear-gradient(135deg, var(--card) 0%, rgba(30,58,95,0.08) 100%);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 22px 18px;
+  text-align: center;
+  transform-origin: center;
+  animation: cardFlip 0.7s ease forwards;
+}
+
+@keyframes cardFlip {
+  0% { transform: rotateY(90deg); opacity: 0; }
+  100% { transform: rotateY(0deg); opacity: 1; }
+}
+
+.type-card.t-safe { border-color: var(--green); box-shadow: 0 0 24px rgba(34,197,94,0.2); }
+.type-card.t-warn { border-color: var(--amber); box-shadow: 0 0 24px rgba(245,158,11,0.2); }
+.type-card.t-danger { border-color: var(--orange); box-shadow: 0 0 24px rgba(249,115,22,0.2); }
+.type-card.t-critical { border-color: var(--red); box-shadow: 0 0 24px rgba(239,68,68,0.25); }
+
+.type-emoji {
+  font-size: 44px;
+  margin-bottom: 8px;
+}
+
+.type-label-en {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.type-name {
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 14px;
+}
+
+.type-name.green { color: var(--green); text-shadow: 0 0 16px var(--glow-green); }
+.type-name.amber { color: var(--amber); text-shadow: 0 0 16px var(--glow-amber); }
+.type-name.orange { color: var(--orange); text-shadow: 0 0 16px var(--glow-orange); }
+.type-name.red { color: var(--red); text-shadow: 0 0 16px var(--glow-red); }
+
+.type-desc {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.7;
+  padding: 14px;
+  background: rgba(13,20,33,0.6);
+  border-radius: 10px;
+  text-align: left;
+  border-left: 3px solid var(--gold);
+}
+
+/* Action plan */
+.action-card {
+  background: linear-gradient(180deg, rgba(212,168,83,0.06) 0%, var(--card) 100%);
+  border: 1px solid rgba(212,168,83,0.25);
+  border-radius: 16px;
+  padding: 20px 16px;
+}
+
+.action-priority {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.action-axis-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.action-phase {
+  margin-bottom: 16px;
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: slideIn 0.5s ease forwards;
+}
+
+.action-phase.p1 { animation-delay: 0.1s; }
+.action-phase.p2 { animation-delay: 0.3s; }
+.action-phase.p3 { animation-delay: 0.5s; }
+
+@keyframes slideIn {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.action-phase:last-child { margin-bottom: 0; }
+
+.phase-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.todo-item {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.6;
+  padding: 6px 0;
+}
+
+.todo-check {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--gold);
+  border-radius: 3px;
+  margin-top: 2px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.todo-check.checked {
+  background: var(--gold);
+}
+
+.todo-check.checked::after {
+  content: '✓';
+  color: var(--bg);
+  font-weight: 900;
+  font-size: 11px;
+  display: block;
+  text-align: center;
+  line-height: 13px;
+}
+
+.action-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 14px 0;
+}
+
+/* Share & print */
+.action-buttons {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.action-btn {
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+.action-btn.x { background: #000; color: white; border: 1px solid var(--border); }
+.action-btn.x:hover { background: #1a1a1a; }
+
+.action-btn.copy {
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.action-btn.copy:hover { border-color: var(--gold); color: var(--gold); }
+
+.action-btn.print {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--bg);
+  font-weight: 900;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 12px;
+  color: var(--gold);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+  z-index: 1000;
+  box-shadow: 0 4px 20px var(--glow-gold);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Footer */
+.footer {
+  margin-top: 40px;
+  padding: 24px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.disclaimer {
+  font-size: 10px;
+  color: var(--dim);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.disclaimer strong { color: var(--muted); }
+
+.credit {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.credit a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* Chess SVG animations */
+@keyframes pieceSway {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.15); }
+}
+
+@keyframes shadowApproach {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.85; }
+}
+
+.own-piece {
+  animation: pieceSway 3s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.glow-ring {
+  animation: glowPulse 3s ease-in-out infinite;
+  transform-origin: 100px 90px;
+}
+
+.shadow-pieces {
+  animation: shadowApproach 4s ease-in-out infinite;
+}
+
+[hidden] { display: none !important; }
+
+/* Print styles */
+@media print {
+  body { background: white; color: black; }
+  .app { max-width: none; }
+  .btn, .action-buttons, .footer, .progress-wrap, .hero-visual, #step1, #step2 { display: none; }
+  .score-card, .radar-card, .bars-card, .loss-card, .triad-card, .type-card, .action-card {
+    background: white;
+    border: 1px solid #ccc;
+    page-break-inside: avoid;
+  }
+  .meter-percent, .loss-total-value { color: black !important; text-shadow: none !important; }
+  .section-label { color: black; }
+  #result { display: block !important; padding: 0; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============================================
+       HERO
+       ============================================ -->
+  <header class="hero">
+    <div class="label-en">WORKPLACE SURVIVAL SCORE ANALYZER</div>
+    <div class="price-badge">PREMIUM ¥500</div>
+
+    <div class="hero-visual">
+      <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="boardGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e2d40"/>
+            <stop offset="100%" stop-color="#0d1421"/>
+          </linearGradient>
+          <radialGradient id="goldGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#d4a853" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#d4a853" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- タイトル -->
+        <text x="100" y="20" text-anchor="middle"
+          font-family="Orbitron, sans-serif" font-size="11" fill="#d4a853"
+          letter-spacing="2" font-weight="700">WORKPLACE</text>
+        <text x="100" y="36" text-anchor="middle"
+          font-family="Orbitron, sans-serif" font-size="9" fill="#94a5b8"
+          letter-spacing="1">SURVIVAL SCORE</text>
+
+        <!-- チェスボード -->
+        <rect x="30" y="80" width="140" height="70" rx="4"
+          fill="url(#boardGrad)" stroke="#1e3a5f" stroke-width="1.5"/>
+
+        <!-- 格子 -->
+        <line x1="65" y1="80" x2="65" y2="150" stroke="#1e3a5f" stroke-width="0.5"/>
+        <line x1="100" y1="80" x2="100" y2="150" stroke="#1e3a5f" stroke-width="0.5"/>
+        <line x1="135" y1="80" x2="135" y2="150" stroke="#1e3a5f" stroke-width="0.5"/>
+        <line x1="30" y1="115" x2="170" y2="115" stroke="#1e3a5f" stroke-width="0.5"/>
+
+        <!-- 影の駒（左） -->
+        <g class="shadow-pieces">
+          <rect x="50" y="92" width="18" height="18" rx="2" fill="#1e3a5f" opacity="0.7"/>
+          <circle cx="59" cy="89" r="5" fill="#1e3a5f" opacity="0.7"/>
+        </g>
+
+        <!-- 影の駒（右） -->
+        <g class="shadow-pieces" style="animation-delay:-1s;">
+          <rect x="130" y="92" width="18" height="18" rx="2" fill="#1e3a5f" opacity="0.7"/>
+          <circle cx="139" cy="89" r="5" fill="#1e3a5f" opacity="0.7"/>
+        </g>
+
+        <!-- 影の駒（下） -->
+        <g class="shadow-pieces" style="animation-delay:-2s;">
+          <rect x="90" y="125" width="18" height="18" rx="2" fill="#1e3a5f" opacity="0.7"/>
+          <circle cx="99" cy="122" r="5" fill="#1e3a5f" opacity="0.7"/>
+        </g>
+
+        <!-- ゴールドのグロー -->
+        <circle cx="100" cy="90" r="22" fill="url(#goldGlow)" class="glow-ring"/>
+
+        <!-- 自分の駒（ゴールド・中央） -->
+        <g class="own-piece">
+          <rect x="88" y="95" width="24" height="20" rx="3"
+            fill="#d4a853" opacity="0.95"/>
+          <circle cx="100" cy="91" r="7" fill="#d4a853" opacity="0.95"/>
+          <!-- 王冠ライン -->
+          <line x1="94" y1="84" x2="94" y2="90" stroke="#b8924a" stroke-width="1.5"/>
+          <line x1="100" y1="82" x2="100" y2="88" stroke="#b8924a" stroke-width="1.5"/>
+          <line x1="106" y1="84" x2="106" y2="90" stroke="#b8924a" stroke-width="1.5"/>
+        </g>
+      </svg>
+    </div>
+
+    <h1>職場サバイバルスコア<br><span>完全診断</span></h1>
+
+    <p class="sub">
+      あなたは職場で、<br>損している側ですか?
+    </p>
+
+    <div class="impact-box">
+      <div class="impact-row">
+        🏢 労働者の <strong>4人に1人</strong> が「人間関係」をストレス要因に挙げる
+        <div class="impact-source">厚生労働省 労働安全衛生調査</div>
+      </div>
+      <div class="impact-row">
+        😞 職場での孤独感を感じる労働者 <strong>8.3%</strong>
+        <div class="impact-source">日本労働者25,000人調査 2024</div>
+      </div>
+      <div class="impact-row">
+        🚪 離職理由の第1位 <strong>「人間関係・コミュニケーション」</strong>
+        <div class="impact-source">マイナビ転職動向調査</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       PROGRESS BAR
+       ============================================ -->
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <div class="progress-label">DIAGNOSIS PROGRESS</div>
+      <div class="progress-step"><span id="stepNow">1</span> / 2</div>
+    </div>
+    <div class="progress">
+      <div class="prog-seg active" id="prog1"></div>
+      <div class="prog-seg" id="prog2"></div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       STEP 1 - 基本情報
+       ============================================ -->
+  <section id="step1" class="step">
+    <h2 class="step-title">STEP 1 / あなたの基本情報</h2>
+    <p class="step-desc">立場・職場規模・時給・職場歴を入力してください</p>
+
+    <!-- 立場 -->
+    <div class="field">
+      <div class="field-label"><span><span class="q-num">B1</span>職種・立場</span></div>
+      <div class="opt-list">
+        <div class="opt-btn" data-q="role" data-val="junior">一般社員（新人〜3年目）</div>
+        <div class="opt-btn active" data-q="role" data-val="senior">一般社員（中堅・4年以上）</div>
+        <div class="opt-btn" data-q="role" data-val="leader">リーダー・主任クラス</div>
+        <div class="opt-btn" data-q="role" data-val="manager">管理職・マネージャー</div>
+        <div class="opt-btn" data-q="role" data-val="freelance">フリーランス・副業（職場あり）</div>
+      </div>
+    </div>
+
+    <!-- 職場規模 -->
+    <div class="field">
+      <div class="field-label"><span><span class="q-num">B2</span>職場規模</span></div>
+      <div class="opt-list cols2">
+        <div class="opt-btn" data-q="size" data-val="xs">10人未満</div>
+        <div class="opt-btn active" data-q="size" data-val="s">10〜50人</div>
+        <div class="opt-btn" data-q="size" data-val="m">50〜200人</div>
+        <div class="opt-btn" data-q="size" data-val="l">200人以上</div>
+      </div>
+    </div>
+
+    <!-- 時給 -->
+    <div class="field">
+      <div class="field-label">
+        <span><span class="q-num">B3</span>あなたの時給換算</span>
+        <span class="val">¥<span id="wageVal">1,500</span></span>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="wageInput" min="500" max="10000" step="100" value="1500">
+        <div class="slider-row"><span>¥500</span><span>¥10,000</span></div>
+        <div class="preset-row">
+          <div class="preset-btn" data-wage="1000">¥1,000</div>
+          <div class="preset-btn active" data-wage="1500">¥1,500</div>
+          <div class="preset-btn" data-wage="2000">¥2,000</div>
+          <div class="preset-btn" data-wage="3000">¥3,000</div>
+          <div class="preset-btn" data-wage="5000">¥5,000</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 職場歴 -->
+    <div class="field">
+      <div class="field-label"><span><span class="q-num">B4</span>現在の職場歴</span></div>
+      <div class="opt-list cols2">
+        <div class="opt-btn" data-q="tenure" data-val="m6">6ヶ月未満</div>
+        <div class="opt-btn active" data-q="tenure" data-val="y2">6ヶ月〜2年</div>
+        <div class="opt-btn" data-q="tenure" data-val="y5">2〜5年</div>
+        <div class="opt-btn" data-q="tenure" data-val="y5plus">5年以上</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-full btn-next" id="toStep2">5軸診断へ →</button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       STEP 2 - 5軸20問診断
+       ============================================ -->
+  <section id="step2" class="step" hidden>
+    <h2 class="step-title">STEP 2 / 職場5軸リスク診断</h2>
+    <p class="step-desc">5軸×4問の全20問・各4択でタップしてください</p>
+
+    <!-- 軸A: 踏み台リスク -->
+    <div class="axis-group">
+      <div class="axis-header">
+        <div class="axis-icon">🪜</div>
+        <div class="axis-title">軸A: 踏み台リスク</div>
+        <div class="axis-label-en">STEPPING STONE</div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">A1</span>自分の仕事・アイデアが、上司や同僚の手柄になることがある</div>
+        <div class="opt-list" data-q="A1">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">A2</span>「あなたならできる」と言われて、気づくと損な仕事を引き受けている</div>
+        <div class="opt-list" data-q="A2">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">A3</span>頑張って結果を出しても、評価・昇給に繋がらないことが多い</div>
+        <div class="opt-list" data-q="A3">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">A4</span>断れずに仕事を引き受けて、自分の業務が圧迫されることがある</div>
+        <div class="opt-list" data-q="A4">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 軸B: 孤立リスク -->
+    <div class="axis-group">
+      <div class="axis-header">
+        <div class="axis-icon">🏝️</div>
+        <div class="axis-title">軸B: 孤立リスク</div>
+        <div class="axis-label-en">ISOLATION</div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">B1</span>職場で自分だけ情報が回ってこないことがある</div>
+        <div class="opt-list" data-q="B1">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">B2</span>飲み会・ランチなど非公式の場に呼ばれないことがある</div>
+        <div class="opt-list" data-q="B2">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">B3</span>困ったとき、気軽に相談できる人が職場にいない</div>
+        <div class="opt-list" data-q="B3">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">B4</span>「あの人と仲良くしない方がいい」と感じる派閥・グループがある</div>
+        <div class="opt-list" data-q="B4">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 軸C: 消耗度 -->
+    <div class="axis-group">
+      <div class="axis-header">
+        <div class="axis-icon">🔋</div>
+        <div class="axis-title">軸C: 消耗度</div>
+        <div class="axis-label-en">EXHAUSTION</div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">C1</span>月曜の朝、職場のことを考えると気が重くなる</div>
+        <div class="opt-list" data-q="C1">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">C2</span>仕事の疲れが休日に取れないことがある</div>
+        <div class="opt-list" data-q="C2">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">C3</span>職場では「本当の自分」を出せていないと感じる</div>
+        <div class="opt-list" data-q="C3">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">C4</span>職場の人間関係のことを、業務時間外にも考えてしまう</div>
+        <div class="opt-list" data-q="C4">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 軸D: 評価されにくさ -->
+    <div class="axis-group">
+      <div class="axis-header">
+        <div class="axis-icon">📊</div>
+        <div class="axis-title">軸D: 評価されにくさ</div>
+        <div class="axis-label-en">UNDERRATED</div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">D1</span>同期・同僚と比べて、評価や昇給が遅いと感じる</div>
+        <div class="opt-list" data-q="D1">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">D2</span>「なぜあの人が評価されるのか」と納得できないことがある</div>
+        <div class="opt-list" data-q="D2">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">D3</span>自分の貢献が上司や経営層に見えていないと感じる</div>
+        <div class="opt-list" data-q="D3">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">D4</span>評価基準が不透明で、何を頑張れば良いか分からない</div>
+        <div class="opt-list" data-q="D4">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 軸E: メンタル危険度 -->
+    <div class="axis-group">
+      <div class="axis-header">
+        <div class="axis-icon">⚠️</div>
+        <div class="axis-title">軸E: メンタル危険度</div>
+        <div class="axis-label-en">MENTAL RISK</div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">E1</span>職場の特定の人物と接する前に、緊張や不安を感じることがある</div>
+        <div class="opt-list" data-q="E1">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">E2</span>「また何か言われる」と先読みして、行動が萎縮することがある</div>
+        <div class="opt-list" data-q="E2">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">E3</span>職場のことが原因で、睡眠の質が下がることがある</div>
+        <div class="opt-list" data-q="E3">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+
+      <div class="axis-question">
+        <div class="q-text"><span class="q-num">E4</span>「この職場にいることで、自分が壊れていく」と感じることがある</div>
+        <div class="opt-list" data-q="E4">
+          <div class="opt-btn" data-val="0">ほぼない</div>
+          <div class="opt-btn" data-val="1">たまにある</div>
+          <div class="opt-btn" data-val="2">よくある</div>
+          <div class="opt-btn" data-val="3">ほぼ毎回</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-back" id="backToStep1">← 戻る</button>
+      <button class="btn btn-calc" id="calcBtn">診断する</button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       RESULT
+       ============================================ -->
+  <div id="result" hidden>
+
+    <!-- Section 1: 総合スコア -->
+    <div class="result-section">
+      <div class="section-label">YOUR SURVIVAL SCORE</div>
+      <div class="score-card">
+        <div class="score-title">あなたの職場サバイバルスコア</div>
+
+        <div class="meter-wrap">
+          <svg class="meter-svg" viewBox="0 0 240 150">
+            <!-- 背景半円 -->
+            <path class="meter-bg" d="M 30,130 A 90,90 0 0,1 210,130"/>
+            <!-- スコアアーク -->
+            <path class="meter-fg" id="meterFg" d="M 30,130 A 90,90 0 0,1 210,130"
+              stroke="#22c55e" stroke-dasharray="283" stroke-dashoffset="283"/>
+          </svg>
+          <div class="meter-center">
+            <div class="meter-percent" id="meterScore">0</div>
+            <div class="meter-label">/ 100 点</div>
+          </div>
+        </div>
+
+        <div class="score-desc" id="scoreDesc">診断中...</div>
+        <div class="score-loss">
+          年間損失推計：<span class="amount" id="totalLoss">¥0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: 5軸レーダー -->
+    <div class="result-section">
+      <div class="section-label">5-AXIS RADAR</div>
+      <div class="radar-card">
+        <div class="radar-title">5軸 リスクレーダー</div>
+        <svg class="radar-svg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+          <g id="radarGrid"></g>
+          <g id="radarAxes"></g>
+          <polygon id="radarSafe" fill="none" stroke="#22c55e" stroke-width="1.5"
+            stroke-dasharray="4,3" opacity="0.6"/>
+          <polygon id="radarUser" fill="rgba(212,168,83,0.25)" stroke="#d4a853" stroke-width="2"/>
+          <g id="radarLabels"></g>
+        </svg>
+        <div class="radar-legend">
+          <div class="radar-legend-item">
+            <div class="legend-dot user"></div>
+            <span>あなた</span>
+          </div>
+          <div class="radar-legend-item">
+            <div class="legend-dot safe"></div>
+            <span>職場うまく使ってる人</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: 5軸スコアバー -->
+    <div class="result-section">
+      <div class="section-label">DETAIL RISK SCORES</div>
+      <div class="bars-card">
+        <div class="bars-title">5軸の詳細リスクスコア</div>
+
+        <div class="bar-item">
+          <div class="bar-info">
+            <span class="bar-name">🪜 踏み台リスク <span class="badge" id="badgeA">―</span></span>
+            <span class="bar-amount"><span id="scoreA">0</span>点</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barA" style="width:0%"></div></div>
+          <div class="bar-diff" id="diffA">―</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-info">
+            <span class="bar-name">🏝️ 孤立リスク <span class="badge" id="badgeB">―</span></span>
+            <span class="bar-amount"><span id="scoreB">0</span>点</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barB" style="width:0%"></div></div>
+          <div class="bar-diff" id="diffB">―</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-info">
+            <span class="bar-name">🔋 消耗度 <span class="badge" id="badgeC">―</span></span>
+            <span class="bar-amount"><span id="scoreC">0</span>点</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barC" style="width:0%"></div></div>
+          <div class="bar-diff" id="diffC">―</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-info">
+            <span class="bar-name">📊 評価されにくさ <span class="badge" id="badgeD">―</span></span>
+            <span class="bar-amount"><span id="scoreD">0</span>点</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barD" style="width:0%"></div></div>
+          <div class="bar-diff" id="diffD">―</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-info">
+            <span class="bar-name">⚠️ メンタル危険度 <span class="badge" id="badgeE">―</span></span>
+            <span class="bar-amount"><span id="scoreE">0</span>点</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barE" style="width:0%"></div></div>
+          <div class="bar-diff" id="diffE">―</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: 年間損失内訳 -->
+    <div class="result-section">
+      <div class="section-label">ANNUAL LOSS BREAKDOWN</div>
+      <div class="loss-card">
+        <div class="loss-header">
+          <div class="loss-en">YOUR WORKPLACE LOSS</div>
+          <div class="loss-title">職場での年間損失内訳</div>
+        </div>
+        <div class="loss-row">
+          <span class="label">🪜 踏み台損失</span>
+          <span class="value red" id="lossA">¥0</span>
+        </div>
+        <div class="loss-row">
+          <span class="label">🔋 消耗・生産性低下</span>
+          <span class="value orange" id="lossC">¥0</span>
+        </div>
+        <div class="loss-row">
+          <span class="label">📊 評価機会損失</span>
+          <span class="value amber" id="lossD">¥0</span>
+        </div>
+        <div class="loss-total">
+          <div class="loss-total-label">年間総損失</div>
+          <div class="loss-total-value" id="lossTotal">¥0</div>
+          <div class="loss-decade">10年続けると <span id="lossDecade">¥0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: ダーク・トライアド -->
+    <div class="result-section">
+      <div class="section-label">DARK TRIAD RISK</div>
+      <div class="triad-card" id="triadCard">
+        <div class="triad-en">DARK TRIAD ANALYSIS</div>
+        <div class="triad-header">
+          <div class="triad-icon" id="triadIcon">⚠️</div>
+          <div class="triad-title" id="triadTitle">判定中</div>
+        </div>
+        <div class="triad-desc" id="triadDesc"></div>
+        <div class="triad-types" id="triadTypes" hidden>
+          <div class="triad-type"><strong>マキャベリスト型</strong>：陰で人を操作し、手柄を奪う「策略家」</div>
+          <div class="triad-type"><strong>ナルシスト型</strong>：賞賛を求め、部下・同僚を踏み台にする</div>
+          <div class="triad-type"><strong>サイコパス型</strong>：感情を欠き、他者を利用しても罪悪感がない</div>
+        </div>
+        <div class="triad-source">根拠：ダーク・トライアド研究（職場心理学）</div>
+      </div>
+    </div>
+
+    <!-- Section 6: タイプ判定 -->
+    <div class="result-section">
+      <div class="section-label">YOUR SURVIVAL TYPE</div>
+      <div class="type-card" id="typeCard">
+        <div class="type-emoji" id="typeEmoji">🎯</div>
+        <div class="type-label-en">SURVIVAL TYPE</div>
+        <div class="type-name" id="typeName">診断中</div>
+        <div class="type-desc" id="typeDesc"></div>
+      </div>
+    </div>
+
+    <!-- Section 7: 30日アクションプラン -->
+    <div class="result-section">
+      <div class="section-label">30-DAY DEFENSE PLAN</div>
+      <div class="action-card" id="actionCard">
+        <div class="action-priority">最優先改善</div>
+        <div class="action-axis-title" id="actionAxisTitle">アクション軸</div>
+        <div id="actionPhases"></div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="result-section">
+      <div class="action-buttons">
+        <div class="action-row">
+          <button class="action-btn x" id="shareX">𝕏 でシェア</button>
+          <button class="action-btn copy" id="shareCopy">結果をコピー</button>
+        </div>
+        <div class="action-row">
+          <button class="action-btn print" id="printBtn">📄 印刷・PDF保存（産業医相談・転職資料用）</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Restart -->
+    <div class="result-section">
+      <button class="btn btn-back" id="restartBtn" style="width:100%;">もう一度診断する</button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="disclaimer">
+      <strong>※ 免責事項</strong><br>
+      本診断は公的データ・心理学研究を参考にした概算シミュレーションです。<br>
+      実際のリスクは個人・職場・状況により大きく異なります。<br>
+      「傾向の把握・参考値」としてご活用ください。<br><br>
+      <strong>※ 専門機関への相談</strong><br>
+      職場の深刻な問題（ハラスメント・違法行為）については産業医・社内相談窓口・労働基準監督署にご相談ください。<br>
+      メンタルヘルスに深刻な不安がある場合：<br>
+      <span style="color:var(--gold);">よりそいホットライン：0120-279-338（24時間・無料）</span>
+    </div>
+    <div class="credit">
+      制作：<a href="https://www.tiktok.com/@Takuma_Kun_" target="_blank">Takuma</a><br>
+      <span style="color:var(--dim);font-size:10px;">人生を数値化するメディア</span>
+    </div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">コピーしました</div>
+
+<script>
+'use strict';
+
+// ============================================
+// STATE
+// ============================================
+const state = {
+  role: 'senior',
+  size: 's',
+  hourlyWage: 1500,
+  tenure: 'y2',
+  answers: {
+    A1: null, A2: null, A3: null, A4: null,
+    B1: null, B2: null, B3: null, B4: null,
+    C1: null, C2: null, C3: null, C4: null,
+    D1: null, D2: null, D3: null, D4: null,
+    E1: null, E2: null, E3: null, E4: null
+  }
+};
+
+const SAFE_AVG = { A: 25, B: 22, C: 28, D: 28, E: 22 };
+const WEIGHTS = { A: 1.4, B: 1.2, C: 1.1, D: 1.0, E: 1.3 };
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const fmt = n => '¥' + Math.floor(n).toLocaleString();
+
+// ============================================
+// STEP NAV
+// ============================================
+function showStep(n) {
+  $('#step1').hidden = n !== 1;
+  $('#step2').hidden = n !== 2;
+  $('#result').hidden = n !== 3;
+  $('#stepNow').textContent = Math.min(n, 2);
+  $('#prog1').classList.toggle('active', n >= 1);
+  $('#prog2').classList.toggle('active', n >= 2);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================
+// BIND OPT-BTNs
+// ============================================
+document.querySelectorAll('.opt-list').forEach(list => {
+  const q = list.dataset.q;
+  list.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      list.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (q === 'role') state.role = btn.dataset.val;
+      else if (q === 'size') state.size = btn.dataset.val;
+      else if (q === 'tenure') state.tenure = btn.dataset.val;
+      else if (/^[A-E]\d$/.test(q)) state.answers[q] = +btn.dataset.val;
+    });
+  });
+  // Special handling for nested data-q on opt-btn
+  list.querySelectorAll('.opt-btn[data-q]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const dq = btn.dataset.q;
+      list.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (dq === 'role') state.role = btn.dataset.val;
+      else if (dq === 'size') state.size = btn.dataset.val;
+      else if (dq === 'tenure') state.tenure = btn.dataset.val;
+    });
+  });
+});
+
+// ============================================
+// SLIDER
+// ============================================
+$('#wageInput').addEventListener('input', e => {
+  state.hourlyWage = +e.target.value;
+  $('#wageVal').textContent = state.hourlyWage.toLocaleString();
+  $$('.preset-btn').forEach(b => b.classList.toggle('active', +b.dataset.wage === state.hourlyWage));
+});
+
+$$('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const w = +btn.dataset.wage;
+    state.hourlyWage = w;
+    $('#wageInput').value = w;
+    $('#wageVal').textContent = w.toLocaleString();
+    $$('.preset-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// ============================================
+// NAVIGATION
+// ============================================
+$('#toStep2').addEventListener('click', () => showStep(2));
+$('#backToStep1').addEventListener('click', () => showStep(1));
+$('#calcBtn').addEventListener('click', () => {
+  const missing = Object.entries(state.answers).filter(([k, v]) => v === null).map(([k]) => k);
+  if (missing.length > 0) {
+    showToast(`未回答: ${missing.join(', ')}（全部答えてね）`);
+    return;
+  }
+  calculate();
+  showStep(3);
+});
+$('#restartBtn').addEventListener('click', () => {
+  Object.keys(state.answers).forEach(k => state.answers[k] = null);
+  $$('.opt-btn').forEach(b => {
+    const dq = b.parentElement.dataset.q;
+    if (dq && /^[A-E]\d$/.test(dq)) b.classList.remove('active');
+  });
+  showStep(1);
+});
+
+// ============================================
+// CALC FUNCTIONS
+// ============================================
+function calcAxisScore(axis) {
+  let sum = 0;
+  for (let i = 1; i <= 4; i++) sum += state.answers[axis + i] || 0;
+  return Math.round(sum / 12 * 100);
+}
+
+function calculate() {
+  const scores = {
+    A: calcAxisScore('A'),
+    B: calcAxisScore('B'),
+    C: calcAxisScore('C'),
+    D: calcAxisScore('D'),
+    E: calcAxisScore('E')
+  };
+
+  // 総合スコア
+  const total = Math.round((
+    scores.A * WEIGHTS.A +
+    scores.B * WEIGHTS.B +
+    scores.C * WEIGHTS.C +
+    scores.D * WEIGHTS.D +
+    scores.E * WEIGHTS.E
+  ) / 6.0);
+
+  // 年間損失計算
+  const w = state.hourlyWage;
+  const lossA = (scores.A / 100) * 5 * 52 * w; // 踏み台
+  const lossCE = ((scores.C + scores.E) / 200) * 2000 * w * 0.15; // 消耗
+  const lossD = (scores.D / 100) * (w * 0.1 * 2000); // 評価機会
+  const lossTotal = lossA + lossCE + lossD;
+
+  // ============================================
+  // RENDER
+  // ============================================
+
+  // Section 1: メーター
+  setTimeout(() => {
+    const meterLength = 283;
+    const offset = meterLength * (1 - Math.min(total, 100) / 100);
+    const fg = $('#meterFg');
+    fg.style.strokeDashoffset = offset;
+    const color = total <= 20 ? '#22c55e' : total <= 40 ? '#f59e0b' : total <= 60 ? '#f97316' : '#ef4444';
+    fg.setAttribute('stroke', color);
+    countUp($('#meterScore'), total, color);
+  }, 100);
+
+  let desc = '';
+  if (total <= 20) desc = '✅ 安全圏：職場をうまく使えている';
+  else if (total <= 40) desc = '⚠️ 要注意：改善余地あり';
+  else if (total <= 60) desc = '🚨 危険：複数軸に弱点';
+  else if (total <= 80) desc = '🔥 高危険：今すぐ対策が必要';
+  else desc = '💀 緊急：環境を変える時期';
+  $('#scoreDesc').textContent = desc;
+
+  $('#totalLoss').textContent = fmt(lossTotal);
+
+  // Section 2: レーダー
+  drawRadar(scores);
+
+  // Section 3: スコアバー
+  ['A','B','C','D','E'].forEach(k => {
+    const score = scores[k];
+    const diff = score - SAFE_AVG[k];
+    $('#score' + k).textContent = score;
+    $('#bar' + k).style.width = score + '%';
+    const colorClass = score >= 60 ? 'red' : score >= 40 ? 'orange' : score >= 20 ? 'amber' : 'green';
+    $('#bar' + k).classList.add(colorClass);
+    const badge = $('#badge' + k);
+    if (score >= 60) { badge.textContent = '🚨 緊急'; badge.className = 'badge bad'; }
+    else if (score >= 35) { badge.textContent = '⚠ 注意'; badge.className = 'badge warn'; }
+    else { badge.textContent = '✓ 良好'; badge.className = 'badge good'; }
+    const diffEl = $('#diff' + k);
+    if (diff <= 0) {
+      diffEl.textContent = `平均より ${diff}点（良好）`;
+      diffEl.className = 'bar-diff minus';
+    } else {
+      diffEl.textContent = `平均より +${diff}点（高リスク）`;
+      diffEl.className = 'bar-diff plus';
+    }
+  });
+
+  // Section 4: 年間損失
+  $('#lossA').textContent = fmt(lossA);
+  $('#lossC').textContent = fmt(lossCE);
+  $('#lossD').textContent = fmt(lossD);
+  $('#lossTotal').textContent = fmt(lossTotal);
+  $('#lossDecade').textContent = fmt(lossTotal * 10);
+
+  // Section 5: ダーク・トライアド
+  const triadHighRisk = scores.A > 60 && scores.E > 60;
+  const tCard = $('#triadCard');
+  if (triadHighRisk) {
+    tCard.className = 'triad-card high-risk';
+    $('#triadIcon').textContent = '🎭';
+    $('#triadTitle').textContent = 'ダーク・トライアド被害リスク 高';
+    $('#triadTitle').className = 'triad-title warn';
+    $('#triadDesc').textContent = '踏み台リスクとメンタル危険度の両方が高い状態です。職場に「ダーク・トライアド型人物」（陰で人を操る/賞賛を求める/感情なく利用する）の影響を受けている可能性があります。記録を残し、距離を取ることを検討してください。';
+    $('#triadTypes').hidden = false;
+  } else {
+    tCard.className = 'triad-card low-risk';
+    $('#triadIcon').textContent = '🛡️';
+    $('#triadTitle').textContent = 'ダーク・トライアド被害リスク 低';
+    $('#triadTitle').className = 'triad-title safe';
+    $('#triadDesc').textContent = '現時点では「ダーク・トライアド型人物」による組織的な搾取のリスクは低めです。引き続き自分の業務記録と評価基準の確認を習慣化しましょう。';
+    $('#triadTypes').hidden = true;
+  }
+
+  // Section 6: タイプ判定
+  const type = diagnoseType(scores);
+  const typeCard = $('#typeCard');
+  typeCard.className = 'type-card ' + type.cls;
+  typeCard.style.animation = 'none';
+  typeCard.offsetHeight;
+  typeCard.style.animation = '';
+  $('#typeEmoji').textContent = type.emoji;
+  const tName = $('#typeName');
+  tName.textContent = type.name;
+  tName.className = 'type-name ' + type.nameClass;
+  $('#typeDesc').textContent = type.desc;
+
+  // Section 7: アクションプラン
+  generateActionPlan(scores);
+
+  // Save for share
+  state.result = { scores, total, lossTotal, type };
+}
+
+// ============================================
+// COUNT UP
+// ============================================
+function countUp(el, target, color) {
+  let start = null;
+  el.style.color = color;
+  function frame(ts) {
+    if (!start) start = ts;
+    const prog = Math.min((ts - start) / 1800, 1);
+    const ease = 1 - Math.pow(1 - prog, 3);
+    const cur = Math.floor(target * ease);
+    el.textContent = cur;
+    el.style.textShadow = `0 0 ${10 + ease * 30}px ${color}80`;
+    if (prog < 1) requestAnimationFrame(frame);
+    else el.textContent = target;
+  }
+  requestAnimationFrame(frame);
+}
+
+// ============================================
+// RADAR
+// ============================================
+function drawRadar(scores) {
+  const cx = 150, cy = 140, maxR = 100;
+  const labels = ['踏み台', '孤立', '消耗', '評価', 'メンタル'];
+  const keys = ['A', 'B', 'C', 'D', 'E'];
+  const angles = keys.map((_, i) => (-90 + i * 72) * Math.PI / 180);
+
+  // Grid
+  const gridG = $('#radarGrid');
+  gridG.innerHTML = '';
+  for (let r = 1; r <= 5; r++) {
+    const radius = maxR * r / 5;
+    const points = angles.map(a => {
+      const x = cx + radius * Math.cos(a);
+      const y = cy + radius * Math.sin(a);
+      return `${x},${y}`;
+    }).join(' ');
+    const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    poly.setAttribute('points', points);
+    poly.setAttribute('fill', 'none');
+    poly.setAttribute('stroke', '#1e2d40');
+    poly.setAttribute('stroke-width', '1');
+    poly.setAttribute('opacity', r === 5 ? '0.8' : '0.4');
+    gridG.appendChild(poly);
+  }
+
+  // Axes
+  const axesG = $('#radarAxes');
+  axesG.innerHTML = '';
+  angles.forEach(a => {
+    const x = cx + maxR * Math.cos(a);
+    const y = cy + maxR * Math.sin(a);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', cx); line.setAttribute('y1', cy);
+    line.setAttribute('x2', x); line.setAttribute('y2', y);
+    line.setAttribute('stroke', '#1e2d40');
+    line.setAttribute('stroke-width', '1');
+    axesG.appendChild(line);
+  });
+
+  // Safe avg (low risk)
+  const safePoints = keys.map((k, i) => {
+    const r = maxR * SAFE_AVG[k] / 100;
+    return `${cx + r * Math.cos(angles[i])},${cy + r * Math.sin(angles[i])}`;
+  }).join(' ');
+  $('#radarSafe').setAttribute('points', safePoints);
+
+  // User (animated)
+  const targetUser = keys.map((k, i) => ({
+    x: cx + (maxR * scores[k] / 100) * Math.cos(angles[i]),
+    y: cy + (maxR * scores[k] / 100) * Math.sin(angles[i])
+  }));
+  animatePolygon($('#radarUser'), targetUser, cx, cy);
+
+  // Labels
+  const labelsG = $('#radarLabels');
+  labelsG.innerHTML = '';
+  labels.forEach((lbl, i) => {
+    const dist = maxR + 18;
+    const x = cx + dist * Math.cos(angles[i]);
+    const y = cy + dist * Math.sin(angles[i]);
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x);
+    t.setAttribute('y', y + 3);
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('fill', '#f0f4f8');
+    t.setAttribute('font-size', '10');
+    t.setAttribute('font-family', 'Noto Sans JP, sans-serif');
+    t.setAttribute('font-weight', '700');
+    t.textContent = lbl;
+    labelsG.appendChild(t);
+
+    const distScore = maxR + 32;
+    const sx = cx + distScore * Math.cos(angles[i]);
+    const sy = cy + distScore * Math.sin(angles[i]);
+    const ts = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    ts.setAttribute('x', sx);
+    ts.setAttribute('y', sy + 3);
+    ts.setAttribute('text-anchor', 'middle');
+    ts.setAttribute('fill', '#d4a853');
+    ts.setAttribute('font-size', '11');
+    ts.setAttribute('font-family', 'Orbitron, sans-serif');
+    ts.setAttribute('font-weight', '700');
+    ts.textContent = scores[keys[i]];
+    labelsG.appendChild(ts);
+  });
+}
+
+function animatePolygon(poly, targetPoints, cx, cy, duration = 1400) {
+  let start = null;
+  function frame(ts) {
+    if (!start) start = ts;
+    const prog = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - prog, 3);
+    const current = targetPoints.map(tp => ({
+      x: cx + (tp.x - cx) * ease,
+      y: cy + (tp.y - cy) * ease
+    }));
+    poly.setAttribute('points', current.map(p => `${p.x},${p.y}`).join(' '));
+    if (prog < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+// ============================================
+// TYPE DIAGNOSIS
+// ============================================
+function diagnoseType(scores) {
+  const allLow = scores.A < 30 && scores.B < 30 && scores.C < 30 && scores.D < 30 && scores.E < 30;
+  const allHigh = (scores.A >= 60 ? 1 : 0) + (scores.B >= 60 ? 1 : 0) + (scores.C >= 60 ? 1 : 0) + (scores.D >= 60 ? 1 : 0) + (scores.E >= 60 ? 1 : 0) >= 3;
+
+  if (allLow) {
+    return {
+      cls: 't-safe', nameClass: 'green', emoji: '🎯', name: '職場使いこなし型',
+      desc: '職場の人間関係を客観的に把握して、うまく動けている状態です。このスタイルを維持しながら、次のステップ（昇進・スキルアップ・副業）へ。'
+    };
+  }
+  if (allHigh) {
+    return {
+      cls: 't-critical', nameClass: 'red', emoji: '💀', name: '全軸危険型',
+      desc: '複合的なリスクが重なっています。今の職場環境での改善より、転職・異動の検討を優先すべきタイミング。産業医・転職エージェントへの相談を強く推奨します。'
+    };
+  }
+  if (scores.A >= 60 && scores.B < 50 && scores.C < 50) {
+    return {
+      cls: 't-warn', nameClass: 'amber', emoji: '🪜', name: '踏み台注意型',
+      desc: '責任感が強く、断れない性格が損につながっています。「断る練習」と「手柄の明示」が最優先。あなたの仕事をメール・Slackで記録に残す習慣を作りましょう。'
+    };
+  }
+  if (scores.B >= 60 && scores.E >= 50) {
+    return {
+      cls: 't-danger', nameClass: 'orange', emoji: '🏝️', name: '孤立進行型',
+      desc: '情報から切り離されていく状態。人脈の構築より先に「信頼できる1人」を作ることが急務。まず同僚1人にランチ・コーヒーを誘うところから。'
+    };
+  }
+  if (scores.C >= 60 && scores.E >= 50) {
+    return {
+      cls: 't-danger', nameClass: 'orange', emoji: '🔋', name: '消耗蓄積型',
+      desc: '今は乗り切れていますが、このペースでは1〜2年以内に限界が来るパターン。今すぐ休息と環境調整を。産業医・EAPへの相談を推奨します。'
+    };
+  }
+  if (scores.D >= 60) {
+    return {
+      cls: 't-warn', nameClass: 'amber', emoji: '📊', name: '評価迷子型',
+      desc: '何を頑張れば評価されるか分からない状態。評価基準の確認（上司との1on1）と、見える化戦略（週次成果報告）が必要です。'
+    };
+  }
+  return {
+    cls: 't-warn', nameClass: 'amber', emoji: '⚖️', name: '改善余地型',
+    desc: '複数の軸に改善余地があります。30日アクションプランの最優先軸から順に取り組むことで、3ヶ月で総合スコアを20点以上下げられます。'
+  };
+}
+
+// ============================================
+// ACTION PLAN
+// ============================================
+const ACTION_PLANS = {
+  A: {
+    name: '踏み台リスク',
+    week1: [
+      '自分の業務量を「見える化リスト」にして上司と共有',
+      'アイデア・提案はメール・Slackで記録を残す'
+    ],
+    week23: [
+      '「今週の自分の成果」を週次報告で1つ送る',
+      '引き受ける前に「優先度」を確認する習慣を作る'
+    ],
+    month23: [
+      '断り方の練習（「今週は◯◯が優先なので来週以降で」）',
+      '上司との1on1で評価軸を明確化する'
+    ]
+  },
+  B: {
+    name: '孤立リスク',
+    week1: [
+      '同僚1人にランチ・コーヒーを誘う（まず1人だけ）',
+      'Slackやメールの返信を意識的に少し速くする'
+    ],
+    week23: [
+      '会議で最低1回発言する習慣を作る',
+      '困ったときに「ちょっといいですか?」と声をかける'
+    ],
+    month23: [
+      '社内勉強会・有志プロジェクトに1つ参加する',
+      '部署外にも信頼関係を1つ作る'
+    ]
+  },
+  C: {
+    name: '消耗度',
+    week1: [
+      '退勤後の「職場のことを考えない時間」を30分作る',
+      '睡眠時間を最低7時間確保する'
+    ],
+    week23: [
+      '週末は完全に職場と切り離す日を1日作る',
+      '運動・趣味の時間を予定として入れる'
+    ],
+    month23: [
+      'かかりつけ医・産業医に相談する',
+      '有給を計画的に取得する（四半期に2-3日）'
+    ]
+  },
+  D: {
+    name: '評価されにくさ',
+    week1: [
+      '上司との1on1で「評価基準」を直接確認する',
+      '自分の成果を週次で文書化する習慣'
+    ],
+    week23: [
+      '評価面談で使える「成果リスト」を整理',
+      '上司の上司に見える形で報告する機会を作る'
+    ],
+    month23: [
+      '評価結果に納得できない場合は理由を確認',
+      '社内異動・キャリアチェンジの選択肢を持つ'
+    ]
+  },
+  E: {
+    name: 'メンタル危険度',
+    week1: [
+      '産業医・EAP（従業員支援プログラム）に相談予約',
+      '「職場でしんどい」を信頼できる社外の人に話す'
+    ],
+    week23: [
+      '退勤後に「職場の問題を考えない時間」を30分作る',
+      '睡眠・運動・食事の最低ラインを守る'
+    ],
+    month23: [
+      '転職サイトに登録して「外の選択肢」を視野に入れる',
+      'メンタルクリニック・カウンセリングを検討'
+    ]
+  }
+};
+
+function generateActionPlan(scores) {
+  // 最も高い軸を特定
+  const axes = ['A', 'B', 'C', 'D', 'E'];
+  const sorted = axes.sort((a, b) => scores[b] - scores[a]);
+  const worst = sorted[0];
+  const plan = ACTION_PLANS[worst];
+
+  $('#actionAxisTitle').textContent = '🚨 ' + plan.name + 'を最優先で改善';
+  const phasesEl = $('#actionPhases');
+  phasesEl.innerHTML = `
+    <div class="action-phase p1">
+      <div class="phase-label">WEEK 1（今週やること）</div>
+      ${plan.week1.map(t => `<div class="todo-item"><div class="todo-check" data-todo></div><div>${t}</div></div>`).join('')}
+    </div>
+    <div class="action-divider"></div>
+    <div class="action-phase p2">
+      <div class="phase-label">WEEK 2〜3</div>
+      ${plan.week23.map(t => `<div class="todo-item"><div class="todo-check" data-todo></div><div>${t}</div></div>`).join('')}
+    </div>
+    <div class="action-divider"></div>
+    <div class="action-phase p3">
+      <div class="phase-label">MONTH 2〜3</div>
+      ${plan.month23.map(t => `<div class="todo-item"><div class="todo-check" data-todo></div><div>${t}</div></div>`).join('')}
+    </div>
+  `;
+  phasesEl.querySelectorAll('[data-todo]').forEach(el => {
+    el.addEventListener('click', () => el.classList.toggle('checked'));
+  });
+}
+
+// ============================================
+// SHARE
+// ============================================
+function makeShareText() {
+  if (!state.result) return '';
+  const r = state.result;
+  const dangerous = r.total >= 41;
+  if (dangerous) {
+    return `職場サバイバルスコア診断したら${r.total}点だった😇
+
+年間損失推計：${fmt(r.lossTotal)}
+
+「なんか損してる」は気のせいじゃなかった
+タイプ：${r.type.name}
+
+#職場サバイバル #人間関係 #Takuma
+${location.href}`;
+  } else {
+    return `職場サバイバルスコア診断したら${r.total}点だった
+
+比較的安全圏。タイプ：${r.type.name}
+年間損失推計：${fmt(r.lossTotal)}
+
+#職場サバイバル #Takuma
+${location.href}`;
+  }
+}
+
+$('#shareX').addEventListener('click', () => {
+  const url = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(makeShareText());
+  window.open(url, '_blank');
+});
+
+$('#shareCopy').addEventListener('click', async () => {
+  const text = makeShareText();
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('結果をコピーしました');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast('結果をコピーしました');
+  }
+});
+
+$('#printBtn').addEventListener('click', () => {
+  window.print();
+});
+
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+// ============================================
+// INIT
+// ============================================
+showStep(1);
+</script>
+</body>
+</html>
